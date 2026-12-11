@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; }
+h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { font-size: 17px; padding-bottom: env(safe-area-inset-bottom); @apply bg-white font-sans text-ink antialiased; overflow-x: hidden; }
+a, button { cursor: pointer; }
+:focus-visible { outline: 3px solid #FFC20E; outline-offset: 2px; border-radius: 6px; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn-sun { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-sun px-5 py-2.5 font-bold text-navy-900 shadow-card transition duration-200 hover:bg-sun-dark hover:-translate-y-0.5; }
+  .btn-outline { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border-2 border-navy bg-white px-5 py-2.5 font-semibold text-navy transition duration-200 hover:bg-navy hover:text-white; }
+  .btn-navy { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-navy px-6 py-2.5 font-semibold text-white shadow-card transition duration-200 hover:bg-navy-700; }
+  .tag { @apply inline-block rounded-md bg-sun px-3 py-1 text-sm font-bold text-navy-900; }
+}
+@media (prefers-reduced-motion: reduce) {
+  h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; }
+html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
